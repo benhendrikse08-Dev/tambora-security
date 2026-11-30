@@ -1,108 +1,218 @@
 <!DOCTYPE html>
-<html lang="en-ZA">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tambora Security · In partnership with SafeGuard Technologies</title>
-<meta name="description" content="Tambora's security branch is owned and run by SafeGuard Technologies, our drone security partner for autonomous aerial security in Africa.">
-<link rel="icon" href="favicon.svg"><meta property="og:type" content="website"><meta property="og:title" content="Tambora Security · run by SafeGuard Technologies"><meta property="og:description" content="Tambora's security branch is owned and run by SafeGuard Technologies (Pty) Ltd."><meta property="og:image" content="https://security.flytambora.com/og.jpg"><meta property="og:url" content="https://security.flytambora.com/"><meta name="twitter:card" content="summary_large_image">
+<title>Tambora Security</title>
+<meta name="description" content="Tambora Security connects existing cameras and patrol drones into one intelligent network that recognises crime as it happens and alerts responders in seconds.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://security.flytambora.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tambora">
+<meta property="og:title" content="Tambora Security: see it happen, stop it sooner">
+<meta property="og:description" content="One intelligent network across your cameras and our patrol drones, recognising crime as it happens and putting responders on scene sooner.">
+<meta property="og:image" content="https://security.flytambora.com/og.jpg">
+<meta property="og:url" content="https://security.flytambora.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1426">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Inter:wght@300;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--blue:#2563EB;--soft:#F8FAFC}
-body{font-family:Manrope,Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-.w{max-width:1160px;margin:0 auto;padding:0 28px}
-a{color:inherit;text-decoration:none}
-/* top band */
-.top{background:var(--ink)}
-.top .w{display:flex;align-items:center;justify-content:space-between;height:112px}
-.top img{height:76px;display:block}
-.top .back{font-size:13px;font-weight:600;color:#CBD5E1;letter-spacing:.02em}
-.top .back:hover{color:#fff}
+/* VOICE: calm, vigilant, professional. A control room, not an alarm siren
+   IDEA: the same incident-board layout as Fire and Medical, set at night: full-bleed street hero, a blue status bar, then the white brief
+   PICTURE: the street at dusk across the hero; the drone's-eye detection and the live camera view as the two problems
+   COLOUR and TYPE: night navy, Tambora security blue bar, white body; Barlow Condensed headings, Barlow body
+   LAYOUT: hero, blue bar, mission, two problems, the platform, start/going, partner line, CTA, visit */
+:root{--night:#0A1426;--ink:#10141A;--soft:#363C45;--mute:#737A84;--rule:#E1E5EA;--blue:#2457A6;--blue-d:#1A4185;--sky:#5B8FE0}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:17px/1.65 Barlow,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+
 /* hero */
-.hero{padding:88px 0 72px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.k{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
-h1{font-size:clamp(44px,6.2vw,80px);line-height:.98;font-weight:800;letter-spacing:-.035em;margin:22px 0 10px}
-.sub{font-size:clamp(28px,3.4vw,44px);font-weight:500;color:var(--mut);letter-spacing:-.02em}
-.lead{font-size:18px;line-height:1.7;color:#334155;max-width:520px;margin-top:28px}
-.hero .pic{position:relative}
-.hero .pic img{width:100%;display:block;mix-blend-mode:multiply}
-.tag{display:inline-flex;gap:8px;align-items:center;margin-top:30px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:#334155;background:#fff}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--blue);display:block}
-/* body */
-.why{padding:84px 0 40px}
-.why .w:not(.wide){display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
-h2{font-size:clamp(30px,3.4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
-.copy p{font-size:17px;line-height:1.75;color:#334155;margin-bottom:20px}
-.copy p strong{color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:48px 0 8px}
-.card{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--soft)}
-.card b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
-.card p{font-size:15.5px;line-height:1.6;color:#334155}
-/* cta */
-.cta{padding:72px 0 96px}
-.cta .box{border-radius:24px;background:var(--ink);color:#fff;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
-.cta h3{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
-.cta h3 span{color:#94A3B8;font-weight:500}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:12px;font-weight:700;font-size:15px}
-.btn.p{background:#fff;color:var(--ink)}
-.btn.s{border:1px solid #334155;color:#fff}
-.btn:hover{transform:translateY(-1px)}
-footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
-footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:860px){
- .hero{padding:56px 0 48px}.hero .w,.why .w:not(.wide){grid-template-columns:1fr}
- .hero .pic{order:-1;max-width:420px}
- .cards{grid-template-columns:1fr}
- .cta .box{padding:36px 28px}
- .top .w{height:92px}.top img{height:60px}
- .why{padding:60px 0 24px}.why .w{gap:24px}
+.hero{position:relative;min-height:min(88vh,780px);display:flex;flex-direction:column;color:#fff;background:var(--night) url(street.jpg) 60% 40%/cover no-repeat;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,38,.94) 0%,rgba(10,20,38,.78) 38%,rgba(10,20,38,.25) 72%,rgba(10,20,38,.1) 100%),linear-gradient(0deg,rgba(10,20,38,.7) 0%,rgba(10,20,38,0) 40%)}
+.top{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:clamp(20px,3vw,32px)}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.tm{display:inline-flex;flex-direction:column;gap:4px;width:34px}
+.tm svg{width:34px;height:auto;fill:#fff;display:block}
+.tm b{display:flex;gap:2px;height:4px}.tm b i{flex:1;background:var(--sky)}.tm b i:nth-child(2){background:#3F75C9}.tm b i:nth-child(3){background:var(--blue)}.tm b i:nth-child(4){background:#163A78}
+.brand span{font:300 15px Inter,sans-serif;letter-spacing:.02em}.brand span strong{font-weight:700}
+.pw{font-size:13px;color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;text-decoration:none;transition:border-color .2s,background .2s}
+.pw b{color:#fff;font-weight:700}.pw:hover,.pw:focus-visible{border-color:#fff;background:rgba(255,255,255,.08);outline:none}
+.hero-in{position:relative;z-index:2;width:100%;margin-top:auto;margin-bottom:auto;padding-top:clamp(48px,8vw,96px);padding-bottom:clamp(48px,8vw,96px)}
+.kick{font:600 14px Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero .kick{color:var(--sky)}
+.hero h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(52px,8vw,104px);line-height:.92;letter-spacing:.005em;margin:16px 0 22px;max-width:9.5em}
+.hero h1 span{color:var(--sky)}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:38ch;color:rgba(255,255,255,.9)}
+.hero .btn{margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:6px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover,.btn:focus-visible{background:var(--blue-d);transform:translateY(-2px);outline:none}
+
+/* blue bar */
+.bar{background:var(--blue);color:#fff}
+.bar .w{display:flex;align-items:center;gap:clamp(18px,3vw,32px);padding-top:clamp(26px,3.5vw,40px);padding-bottom:clamp(26px,3.5vw,40px)}
+.bar svg{flex:none;width:44px;height:44px}
+.bar p{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.2;letter-spacing:.005em}
+
+/* white sections */
+.sec{padding-top:clamp(64px,9vw,110px)}
+h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,4.2vw,54px);line-height:1;letter-spacing:.005em;margin:12px 0 20px;text-wrap:balance}
+.kick.dark{color:var(--blue)}
+.mission{font-size:clamp(22px,2.4vw,30px);line-height:1.4;font-weight:500;max-width:30em;color:var(--ink)}
+.mission strong{color:var(--blue);font-weight:700}
+p.body{color:var(--soft);max-width:62ch}
+p.body+p.body{margin-top:16px}
+
+/* two problems */
+.probs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:clamp(28px,4vw,40px)}
+.prob figure{position:relative;border-radius:10px;overflow:hidden;background:#111;aspect-ratio:16/9}
+.prob img{display:block;width:100%;height:100%;object-fit:cover}
+.prob .tag{position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:600;color:#fff;background:rgba(10,20,38,.75);padding:5px 11px;border-radius:999px}
+.prob .alert{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;background:rgba(10,20,38,.85);color:#fff;font:700 12.5px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.prob .alert i{width:9px;height:9px;border-radius:50%;background:#E5322B;animation:pulse 1.6s infinite}
+.prob .alert.live i{background:var(--sky);animation-name:pulseb}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,50,43,.7)}70%{box-shadow:0 0 0 9px rgba(229,50,43,0)}100%{box-shadow:0 0 0 0 rgba(229,50,43,0)}}
+@keyframes pulseb{0%{box-shadow:0 0 0 0 rgba(91,143,224,.7)}70%{box-shadow:0 0 0 9px rgba(91,143,224,0)}100%{box-shadow:0 0 0 0 rgba(91,143,224,0)}}
+.prob .n{display:block;margin-top:22px;font:700 15px "Barlow Condensed",sans-serif;color:var(--blue);letter-spacing:.08em}
+.prob h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(26px,2.6vw,34px);line-height:1.02;margin:4px 0 10px}
+
+/* the platform */
+.head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+.specs{margin-top:clamp(28px,4vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.spec{background:#fff;padding:24px 22px 26px}
+.spec .n{font:700 13px Barlow,sans-serif;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.spec h3{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;line-height:1.05;margin:8px 0}
+.spec p{font-size:15.5px;line-height:1.6;color:var(--soft)}
+
+/* start / going */
+.phases{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,72px);border-top:1px solid var(--rule);padding-top:clamp(40px,6vw,64px)}
+.punch{margin-top:24px;font:700 clamp(21px,2.1vw,26px)/1.25 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--ink);padding-left:16px;border-left:4px solid var(--sky)}
+.partner{margin-top:clamp(48px,6vw,64px);font-size:15px;color:var(--mute)}
+.partner b{color:var(--ink);font-weight:600}
+
+/* CTA + end */
+.cta{margin-top:clamp(40px,6vw,64px);background:var(--night);color:#fff;border-radius:12px;padding:clamp(32px,5vw,52px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h2{color:#fff;margin:0;max-width:20em;font-size:clamp(28px,3.2vw,42px)}
+.cta a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:#fff;color:var(--night);font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s}
+.cta a:hover,.cta a:focus-visible{transform:translateY(-2px);outline:2px solid #fff;outline-offset:3px}
+.end{margin-top:clamp(48px,7vw,72px);padding-top:clamp(32px,4vw,44px);border-top:1px solid var(--rule)}
+.visit{font:800 clamp(34px,4.4vw,52px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;text-decoration:none}
+.visit span{color:var(--blue)}
+.visit i{font-style:normal;display:inline-block;transition:transform .2s}
+.visit:hover i,.visit:focus-visible i{transform:translateX(6px)}
+.foot{margin:36px 0 clamp(40px,6vw,64px);font-size:13px;color:var(--mute)}
+
+@media (max-width:860px){
+ .probs,.head2,.phases{grid-template-columns:minmax(0,1fr)}
+ .specs{grid-template-columns:minmax(0,1fr)}
+ .hero{background-position:58% 40%}
+ .hero::before{background:linear-gradient(0deg,rgba(10,20,38,.95) 0%,rgba(10,20,38,.78) 45%,rgba(10,20,38,.3) 75%,rgba(10,20,38,.4) 100%)}
+ .hero-in{margin-top:auto;margin-bottom:0}
 }
+@media (max-width:600px){.pw{font-size:12px;padding:7px 12px}.brand>span:last-child{display:none}.bar .w{align-items:flex-start}.bar svg{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tambora Security","url":"https://security.flytambora.com/","isPartOf":{"@type":"WebSite","url":"https://flytambora.com/"},"about":{"@type":"Organization","name":"SafeGuard Technologies","url":"https://www.safeguardtechno.com/"}}</script>
 </head>
 <body>
-<header class="top"><div class="w">
- <a href="https://www.safeguardtechno.com" aria-label="SafeGuard Technologies"><img src="safeguard-logo.png" alt="SafeGuard Technologies"></a>
- <a class="back" href="https://flytambora.com">&larr; flytambora.com</a>
-</div></header>
 
-<section class="hero"><div class="w">
- <div>
-  <div class="k">Tambora Security</div>
-  <h1>SECURITY<br>FROM ABOVE.</h1>
-  <div class="sub">run by our partner.</div>
-  <p class="lead">Tambora's security branch is <strong>owned and run entirely by SafeGuard Technologies (Pty) Ltd</strong>, our drone security partner. SafeGuard uses autonomous drones, smart detection and live awareness to protect people, sites and critical assets across Africa.</p>
-  <div class="tag"><i></i>Official drone security partner of Tambora</div>
+<header class="hero">
+ <div class="w top">
+  <a class="brand" href="https://flytambora.com" aria-label="Tambora">
+   <span class="tm"><svg viewBox="22 34 156 142" aria-hidden="true"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><b><i></i><i></i><i></i><i></i></b></span>
+   <span>Tambora <strong>Security</strong></span>
+  </a>
+  <a class="pw" href="https://flytambora.com">Powered by <b>FlyTambora.com</b></a>
  </div>
- <div class="pic"><img src="argus.jpg" alt="SafeGuard autonomous security drone"></div>
-</div></section>
-
-<section class="why"><div class="w">
- <h2>Why we partner,<br>not compete.</h2>
- <div class="copy">
-  <p>Security is one of the strongest business models in the whole drone ecosystem. The need never goes away, and the value is easy to see.</p>
-  <p>But when a company is already doing well at fixing a problem, we would rather <strong>support them from a distance than compete with them.</strong> So instead of building a rival security service, we back SafeGuard and keep our own focus on medical and firefighting missions.</p>
+ <div class="w hero-in">
+  <span class="kick">Camera intelligence · Drone response</span>
+  <h1>See it happen.<br><span>Stop it sooner.</span></h1>
+  <p>Tambora Security connects existing cameras and patrol drones into one intelligent network that recognises crime as it unfolds and alerts responders within seconds.</p>
+  <a class="btn" href="#problems">See how it works <span aria-hidden="true">↓</span></a>
  </div>
-</div>
-<div class="w wide"><div class="cards">
- <div class="card"><b>SafeGuard</b><p>Runs the security operations, the clients and the missions on the ground. SafeGuard has also built its own software that connects security footage with its partners.</p></div>
- <div class="card"><b>Tambora</b><p>Supports as a partner, with SafeGuard's drones powered by TAMBORA-AI.</p></div>
- <div class="card"><b>Together</b><p>One ecosystem: medical, security and firefighting drones for South Africa.</p></div>
-</div></div></section>
+</header>
 
-<section class="cta"><div class="w"><div class="box">
- <h3>Looking for drone security?<br><span>SafeGuard is the team to talk to.</span></h3>
- <div class="btns">
-  <a class="btn p" href="https://www.safeguardtechno.com" target="_blank" rel="noopener">Visit SafeGuardtechno.com &rarr;</a>
-  <a class="btn s" href="https://flytambora.com">Back to FlyTambora.com</a>
+<section class="bar" aria-label="Why it matters">
+ <div class="w">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+  <p>Most security footage is only reviewed after an incident. Tambora watches every feed as it happens.</p>
  </div>
-</div></div></section>
+</section>
 
-<footer><div class="w"><span>&copy; 2026 Tambora Technologies (Pty) Ltd</span><span>Tambora's security branch is owned and run by SafeGuard Technologies (Pty) Ltd.</span></div></footer>
+<main>
+ <section class="w sec">
+  <span class="kick dark">Our mission</span>
+  <p class="mission" style="margin-top:14px">Our security mission is to give every estate, business district and community <strong>a network that never stops watching</strong>: one that recognises a threat as it happens, verifies it, and puts responders on scene sooner.</p>
+ </section>
+
+ <section class="w sec" id="problems">
+  <span class="kick dark">Two problems, one network</span>
+  <h2>What we're here to solve.</h2>
+  <div class="probs">
+   <article class="prob">
+    <figure>
+     <img src="streetview.jpg" alt="Aerial view of a smash-and-grab on a parked car, with the robbery outlined in red and the people involved marked by detection boxes" width="1672" height="941" loading="lazy">
+     <span class="alert"><i></i>Break-in detected</span><span class="tag">Rendered example</span>
+    </figure>
+    <span class="n">01</span>
+    <h3>Crime, caught as it happens.</h3>
+    <p class="body">TamboraAI analyses every frame from fixed cameras and patrol drones, recognising break-ins, forced entry and suspicious movement in real time. Verified incidents reach the control room within seconds, with live footage and an exact location.</p>
+   </article>
+   <article class="prob">
+    <figure>
+     <img src="liveview.jpg" alt="A live Tambora camera feed over a Cape Town suburb at dusk, with altitude, heading and location shown on screen" width="1536" height="1024" loading="lazy">
+     <span class="alert live"><i></i>Live feed</span><span class="tag">Rendered example</span>
+    </figure>
+    <span class="n">02</span>
+    <h3>Every camera, one view.</h3>
+    <p class="body">Estates and businesses already own more cameras than any team can watch at once. Tambora connects them into a single platform alongside our drones, so existing infrastructure works harder without being replaced.</p>
+   </article>
+  </div>
+ </section>
+
+ <section class="w sec">
+  <div class="head2">
+   <div><span class="kick dark">The platform</span><h2>One network, always watching.</h2></div>
+   <p class="body">Tambora Security runs on TamboraAI, the same platform that powers every Tambora service. It turns passive camera footage into live, verified intelligence, and sends a drone to the scene when a fixed camera cannot see enough.</p>
+  </div>
+  <div class="specs">
+   <div class="spec"><div class="n">Connects</div><h3>Works with existing cameras</h3><p>Integrates with the CCTV, perimeter and vehicle cameras already in place, alongside our own patrol drones. Nothing needs to be ripped out and replaced.</p></div>
+   <div class="spec"><div class="n">Sees</div><h3>Recognises what matters</h3><p>Detects the people, vehicles and behaviour that signal a threat, from a smash-and-grab to a breached perimeter, at any hour of the day or night.</p></div>
+   <div class="spec"><div class="n">Learns</div><h3>Knows what normal looks like</h3><p>Establishes a baseline for every site, so routine activity is set aside and genuine anomalies stand out. Fewer false alarms mean faster, more focused response.</p></div>
+   <div class="spec"><div class="n">Responds</div><h3>Eyes on the scene first</h3><p>When an alarm is triggered, a drone launches to the location and streams live video to guards before they arrive, so they know exactly what they are walking into.</p></div>
+   <div class="spec"><div class="n">Reports</div><h3>Weekly security intelligence</h3><p>Partners receive a structured weekly report on incidents, activity patterns and emerging risks across their sites, not only when something goes wrong.</p></div>
+   <div class="spec"><div class="n">Supervised</div><h3>Built to be trusted</h3><p>Licensed operators supervise every flight, people make every high-risk decision, and footage is handled in line with POPIA.</p></div>
+  </div>
+ </section>
+
+ <section class="w sec">
+  <div class="phases">
+   <div>
+    <span class="kick dark">Where we start · 2027</span>
+    <h2>Eyes on every street.</h2>
+    <p class="body">Our first deployments begin in 2027 across residential estates and business districts, connecting existing camera networks and adding drone patrols where coverage falls short.</p>
+    <p class="body">Every incident teaches TamboraAI more about how crime unfolds on South African streets, and every camera we connect makes the whole network sharper.</p>
+   </div>
+   <div>
+    <span class="kick dark">Where we're going</span>
+    <h2>A network that anticipates.</h2>
+    <p class="body">Today, most security is reactive: an alarm sounds, and a response begins. We are building towards a network that recognises the patterns that come before an incident, so responders can be in position before it happens.</p>
+    <p class="punch">The goal is simple: no incident should go unseen, and no guard should arrive blind.</p>
+   </div>
+  </div>
+
+  <p class="partner">We are building Tambora Security in partnership with <b>Safeguard Technologies</b>.</p>
+
+  <div class="cta">
+   <h2>Keep up to date as we bring Tambora Security to your area.</h2>
+   <a href="https://flytambora.com/#join">Join the community <span aria-hidden="true">→</span></a>
+  </div>
+
+  <div class="end"><a class="visit" href="https://flytambora.com">Visit <span>FlyTambora.com</span> <i>→</i></a></div>
+  <p class="foot">© 2026 Tambora Technologies (Pty) Ltd · South Africa</p>
+ </section>
+</main>
 </body>
 </html>
