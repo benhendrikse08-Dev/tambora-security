@@ -105,6 +105,59 @@ p.body+p.body{margin-top:16px}
 .visit:hover i,.visit:focus-visible i{transform:translateX(6px)}
 .foot{margin:36px 0 clamp(40px,6vw,64px);font-size:13px;color:var(--mute)}
 
+/* the patrol drone: same line drawing as the flytambora.com intro */
+.sd .ln{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sd .bd{fill:var(--night)}.sd .fl{fill:#fff}
+.sd svg{display:block;width:100%;height:auto;overflow:visible}
+.sd-blade{transform-box:fill-box;transform-origin:center;animation:sdSpin .14s linear infinite alternate}
+@keyframes sdSpin{to{transform:scaleX(.25)}}
+.sd-strobe{fill:#E5322B;animation:sdBlink 1.1s steps(2,end) infinite}
+@keyframes sdBlink{50%{opacity:.15}}
+.sd-beam{transform-box:fill-box;transform-origin:50% 0;animation:sdSweep 3.2s ease-in-out infinite}
+@keyframes sdSweep{0%,100%{transform:skewX(-14deg)}50%{transform:skewX(14deg)}}
+.hero-drone{position:absolute;z-index:2;right:max(4vw,24px);top:96px;width:clamp(180px,20vw,300px);animation:sdBob 3.4s ease-in-out infinite}
+.hero-drone .bd{fill:#0E1B33}
+@keyframes sdBob{50%{transform:translateY(-10px)}}
+
+/* what the drone does */
+.dr{background:var(--night);color:#fff;margin-top:clamp(64px,9vw,110px);padding:clamp(64px,9vw,110px) 0}
+.dr .kick{color:var(--sky)}
+.dr h2{color:#fff}
+.dr p.body{color:rgba(255,255,255,.72)}
+.flight{--i:0;margin-top:clamp(36px,5vw,56px)}
+.fl-track{position:relative;height:150px}
+.fl-line,.fl-fill{position:absolute;top:118px;height:2px;left:10%;background:rgba(255,255,255,.2)}
+.fl-line{right:10%}
+.fl-fill{background:var(--sky);width:calc(var(--i)*20%);transition:width 1s cubic-bezier(.34,1.3,.5,1)}
+.fl-node{position:absolute;top:119px;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--night);border:2px solid rgba(255,255,255,.45);transition:background .4s,border-color .4s}
+.fl-node.past{background:var(--sky);border-color:var(--sky)}
+.fl-drone{position:absolute;top:0;left:calc(var(--i)*20% + 10%);width:150px;transform:translateX(-50%);transition:left 1s cubic-bezier(.34,1.3,.5,1)}
+.fl-drone .tilt{transition:transform .45s ease;transform-origin:50% 40%}
+.flight.moving .fl-drone .tilt{transform:rotate(8deg)}
+.fl-drone .sd-beam{opacity:0;transition:opacity .5s}
+.flight.watch .fl-drone .sd-beam{opacity:1}
+.fl-steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:22px}
+.fl-steps li{opacity:.42;transition:opacity .45s;cursor:pointer}
+.fl-steps li.on{opacity:1}
+.fl-steps .n{font:700 13px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
+.fl-steps h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:26px;line-height:1.05;margin:6px 0 8px;color:#fff}
+.fl-steps p{font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.72)}
+.fl-note{margin-top:clamp(32px,4vw,44px);padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:15px;color:rgba(255,255,255,.6)}
+.dr + .w.sec{padding-top:clamp(64px,9vw,110px)}
+@media (max-width:860px){
+ .hero-drone{top:84px;right:20px;width:150px}
+ .flight{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px}
+ .fl-track{height:auto}
+ .fl-line,.fl-fill{top:10%;left:47px;width:2px;height:auto}
+ .fl-line{bottom:10%;right:auto}
+ .fl-fill{height:calc(var(--i)*20%);width:2px;transition:height 1s cubic-bezier(.34,1.3,.5,1)}
+ .fl-node{left:48px!important;top:var(--t)!important}
+ .fl-drone{left:48px;top:calc(var(--i)*20% + 10%);width:92px;transform:translate(-50%,-70%);transition:top 1s cubic-bezier(.34,1.3,.5,1)}
+ .fl-steps{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:0;margin:0}
+ .fl-steps li{padding:14px 0;display:flex;flex-direction:column;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.fl-steps li{opacity:1}}
+
 @media (max-width:860px){
  .probs,.head2,.phases{grid-template-columns:minmax(0,1fr)}
  .specs{grid-template-columns:minmax(0,1fr)}
@@ -126,11 +179,23 @@ p.body+p.body{margin-top:16px}
   </a>
   <a class="pw" href="https://flytambora.com">Powered by <b>FlyTambora.com</b></a>
  </div>
+ <div class="sd hero-drone" aria-hidden="true">
+    <svg viewBox="0 0 220 140" aria-hidden="true">
+     <defs><linearGradient id="hgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+     <polygon class="sd-beam" points="104,96 116,96 160,138 60,138" fill="url(#hgl)"/>
+     <path class="ln" d="M40 44 86 54M180 44 134 54M90 70l-5 13M130 70l5 13M78 83h16M126 83h16"/>
+     <path class="ln bd" d="M76 54 92 46H128L144 54 136 70H84Z"/><path class="ln" d="M92 58H128" stroke-width="2" opacity=".55"/>
+     <rect class="ln" x="104" y="39" width="12" height="7" rx="2"/><circle class="sd-strobe" cx="110" cy="42.5" r="2.6"/>
+     <path class="ln" d="M110 70v6"/><circle class="ln bd" cx="110" cy="86" r="10"/><circle class="fl" cx="110" cy="86" r="4"/>
+     <rect class="ln" x="36" y="32" width="8" height="12" rx="2"/><rect class="ln" x="176" y="32" width="8" height="12" rx="2"/>
+     <ellipse class="sd-blade fl" cx="40" cy="30" rx="30" ry="3"/><ellipse class="sd-blade fl" cx="180" cy="30" rx="30" ry="3" style="animation-delay:-.07s"/>
+    </svg>
+ </div>
  <div class="w hero-in">
-  <span class="kick">Camera intelligence · Drone response</span>
+  <span class="kick">Patrol drones · Camera intelligence</span>
   <h1>See it happen.<br><span>Stop it sooner.</span></h1>
-  <p>Tambora Security connects existing cameras and patrol drones into one intelligent network that recognises crime as it unfolds and alerts responders within seconds.</p>
-  <a class="btn" href="#problems">See how it works <span aria-hidden="true">↓</span></a>
+  <p>Tambora Security puts autonomous patrol drones in the air around the clock, alongside the cameras you already have. They spot problems across every zone at once and stream them straight to your control room.</p>
+  <a class="btn" href="#drone">See how the patrol works</a>
  </div>
 </header>
 
@@ -172,16 +237,51 @@ p.body+p.body{margin-top:16px}
   </div>
  </section>
 
+ <section class="dr" id="drone">
+  <div class="w">
+   <div class="head2">
+    <div><span class="kick">The patrol drone</span><h2>On patrol, around the clock.</h2></div>
+    <p class="body">Tambora Security drones patrol 24/7. Nobody has to fly them. Each one watches several zones at once, identifies security problems on the ground and streams the incident and its footage to your control room. When its battery runs low, it swaps it at the dock in under 35 seconds and goes straight back up.</p>
+   </div>
+   <div class="flight watch" id="flight">
+    <div class="fl-track" aria-hidden="true">
+     <div class="fl-line"></div><div class="fl-fill"></div>
+     <div class="fl-node past" style="left:10%;--t:10%"></div><div class="fl-node" style="left:30%;--t:30%"></div><div class="fl-node" style="left:50%;--t:50%"></div><div class="fl-node" style="left:70%;--t:70%"></div><div class="fl-node" style="left:90%;--t:90%"></div>
+     <div class="sd fl-drone"><div class="tilt">
+    <svg viewBox="0 0 220 140" aria-hidden="true">
+     <defs><linearGradient id="fgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+     <polygon class="sd-beam" points="104,96 116,96 160,138 60,138" fill="url(#fgl)"/>
+     <path class="ln" d="M40 44 86 54M180 44 134 54M90 70l-5 13M130 70l5 13M78 83h16M126 83h16"/>
+     <path class="ln bd" d="M76 54 92 46H128L144 54 136 70H84Z"/><path class="ln" d="M92 58H128" stroke-width="2" opacity=".55"/>
+     <rect class="ln" x="104" y="39" width="12" height="7" rx="2"/><circle class="sd-strobe" cx="110" cy="42.5" r="2.6"/>
+     <path class="ln" d="M110 70v6"/><circle class="ln bd" cx="110" cy="86" r="10"/><circle class="fl" cx="110" cy="86" r="4"/>
+     <rect class="ln" x="36" y="32" width="8" height="12" rx="2"/><rect class="ln" x="176" y="32" width="8" height="12" rx="2"/>
+     <ellipse class="sd-blade fl" cx="40" cy="30" rx="30" ry="3"/><ellipse class="sd-blade fl" cx="180" cy="30" rx="30" ry="3" style="animation-delay:-.07s"/>
+    </svg>
+     </div></div>
+    </div>
+    <ol class="fl-steps">
+     <li class="on"><span class="n">01 · Patrol</span><h3>Always in the air</h3><p>The drone flies its patrol route day and night, with no pilot on site.</p></li>
+     <li><span class="n">02 · Spot</span><h3>Many zones at once</h3><p>It identifies security problems on the ground across several zones at the same time.</p></li>
+     <li><span class="n">03 · Stream</span><h3>Straight to control</h3><p>Incidents and their footage go straight to your control room, so the right people can act.</p></li>
+     <li><span class="n">04 · Swap</span><h3>Under 35 seconds</h3><p>When its battery runs low, it lands on its dock and swaps the battery in under 35 seconds.</p></li>
+     <li><span class="n">05 · Back up</span><h3>Patrol continues</h3><p>It goes straight back up and picks up the patrol where it left off. Coverage never drops.</p></li>
+    </ol>
+   </div>
+   <p class="fl-note">Licensed remote pilots supervise every flight and can take control at any moment.</p>
+  </div>
+ </section>
+
  <section class="w sec">
   <div class="head2">
    <div><span class="kick dark">The platform</span><h2>One network, always watching.</h2></div>
-   <p class="body">Tambora Security runs on TamboraAI, the same platform that powers every Tambora service. It turns passive camera footage into live, verified intelligence, and sends a drone to the scene when a fixed camera cannot see enough.</p>
+   <p class="body">Tambora Security runs on TamboraAI, the same platform that powers every Tambora service. It turns passive camera footage into live, verified intelligence, with patrol drones covering the ground fixed cameras cannot see.</p>
   </div>
   <div class="specs">
    <div class="spec"><div class="n">Connects</div><h3>Works with existing cameras</h3><p>Integrates with the CCTV, perimeter and vehicle cameras already in place, alongside our own patrol drones. Nothing needs to be ripped out and replaced.</p></div>
    <div class="spec"><div class="n">Sees</div><h3>Recognises what matters</h3><p>Detects the people, vehicles and behaviour that signal a threat, from a smash-and-grab to a breached perimeter, at any hour of the day or night.</p></div>
    <div class="spec"><div class="n">Learns</div><h3>Knows what normal looks like</h3><p>Establishes a baseline for every site, so routine activity is set aside and genuine anomalies stand out. Fewer false alarms mean faster, more focused response.</p></div>
-   <div class="spec"><div class="n">Responds</div><h3>Eyes on the scene first</h3><p>When an alarm is triggered, a drone launches to the location and streams live video to guards before they arrive, so they know exactly what they are walking into.</p></div>
+   <div class="spec"><div class="n">Patrols</div><h3>Always in the air</h3><p>Drones patrol around the clock and swap batteries at their dock in under 35 seconds, so coverage never drops. Incidents and footage stream straight to the control room.</p></div>
    <div class="spec"><div class="n">Reports</div><h3>Weekly security intelligence</h3><p>Partners receive a structured weekly report on incidents, activity patterns and emerging risks across their sites, not only when something goes wrong.</p></div>
    <div class="spec"><div class="n">Supervised</div><h3>Built to be trusted</h3><p>Licensed operators supervise every flight, people make every high-risk decision, and footage is handled in line with POPIA.</p></div>
   </div>
@@ -214,5 +314,28 @@ p.body+p.body{margin-top:16px}
   <p class="foot">© 2026 Tambora Technologies (Pty) Ltd · South Africa</p>
  </section>
 </main>
+<script>
+{
+ const f=document.getElementById('flight');
+ if(f){
+  const steps=[...f.querySelectorAll('.fl-steps li')], nodes=[...f.querySelectorAll('.fl-node')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0, timer=null, seen=false;
+  function set(n){
+   i=n; f.classList.add('moving'); f.style.setProperty('--i',i);
+   steps.forEach((s,k)=>s.classList.toggle('on',k===i));
+   nodes.forEach((d,k)=>d.classList.toggle('past',k<=i));
+   setTimeout(()=>{f.classList.remove('moving');f.classList.toggle('watch',i!==3)},700);
+  }
+  function loop(){clearInterval(timer);timer=setInterval(()=>set((i+1)%steps.length),2800)}
+  steps.forEach((s,k)=>s.addEventListener('click',()=>{set(k);if(!reduce)loop()}));
+  if(!reduce&&'IntersectionObserver' in window){
+   new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){if(!seen){seen=true;set(0)}loop()}else clearInterval(timer)
+   }),{threshold:.35}).observe(f);
+  }
+ }
+}
+</script>
 </body>
 </html>
