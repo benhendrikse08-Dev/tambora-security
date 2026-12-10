@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tambora Security</title>
+<meta name="claude:search" content="A one-page website for Tambora Security, autonomous patrol drones and camera intelligence for estates and businesses. Dark hero with a drone over a suburb, a demo film of an intruder being spotted and answered, platform features and a waiting-list call to action. Similar to a product landing page.">
 <meta name="description" content="Tambora Security connects existing cameras and patrol drones into one intelligent network that recognises crime as it happens and alerts responders in seconds.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://security.flytambora.com/">
@@ -195,6 +196,9 @@ html.wl-on,html.wl-on body{overflow:hidden}
 }
 @media (max-width:600px){.pw{font-size:12px;padding:7px 12px}.brand>span:last-child{display:none}.bar .w{align-items:flex-start}.bar svg{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* demo film */
+.dvid{margin-top:clamp(28px,4vw,44px);border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 40px 80px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
+.dvid video{display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -240,63 +244,15 @@ html.wl-on,html.wl-on body{overflow:hidden}
   <p class="mission" style="margin-top:14px">Our security mission is to give every estate, business district and community <strong>a network that never stops watching</strong>: one that recognises a threat as it happens, verifies it, and puts responders on scene sooner.</p>
  </section>
 
- <section class="w sec" id="problems">
-  <span class="kick dark">Two problems, one network</span>
-  <h2>What we're here to solve.</h2>
-  <div class="probs">
-   <article class="prob">
-    <figure>
-     <img src="streetview.jpg" alt="Aerial view of a smash-and-grab on a parked car, with the robbery outlined in red and the people involved marked by detection boxes" width="1672" height="941" loading="lazy">
-     <span class="alert"><i></i>Break-in detected</span><span class="tag">Rendered example</span>
-    </figure>
-    <span class="n">01</span>
-    <h3>Crime, caught as it happens.</h3>
-    <p class="body">TamboraAI analyses every frame from fixed cameras and patrol drones, recognising break-ins, forced entry and suspicious movement in real time. Verified incidents reach the control room within seconds, with live footage and an exact location.</p>
-   </article>
-   <article class="prob">
-    <figure>
-     <img src="liveview.jpg" alt="A live Tambora camera feed over a Cape Town suburb at dusk, with altitude, heading and location shown on screen" width="1536" height="1024" loading="lazy">
-     <span class="alert live"><i></i>Live feed</span><span class="tag">Rendered example</span>
-    </figure>
-    <span class="n">02</span>
-    <h3>Every camera, one view.</h3>
-    <p class="body">Estates and businesses already own more cameras than any team can watch at once. Tambora connects them into a single platform alongside our drones, so existing infrastructure works harder without being replaced.</p>
-   </article>
-  </div>
- </section>
 
  <section class="dr" id="drone">
   <div class="w">
    <div class="head2">
-    <div><span class="kick">The patrol drone</span><h2>On patrol, around the clock.</h2></div>
-    <p class="body">Tambora Security drones patrol 24/7. Nobody has to fly them. Each one watches several zones at once, identifies security problems on the ground and streams the incident and its footage to your control room. When its battery runs low, it swaps it at the dock in under 35 seconds and goes straight back up.</p>
+    <div><span class="kick">The patrol, in 45 seconds</span><h2>From alarm to answer, in under a minute.</h2></div>
+    <p class="body">Someone climbs the fence at 2am. Watch how Tambora spots it, checks it on two cameras, sends a drone with a spotlight, alerts the guard and logs it all, while the patrol carries on around the clock.</p>
    </div>
-   <div class="flight watch" id="flight">
-    <div class="fl-track" aria-hidden="true">
-     <div class="fl-line"></div><div class="fl-fill"></div>
-     <div class="fl-node past" style="left:10%;--t:10%"></div><div class="fl-node" style="left:30%;--t:30%"></div><div class="fl-node" style="left:50%;--t:50%"></div><div class="fl-node" style="left:70%;--t:70%"></div><div class="fl-node" style="left:90%;--t:90%"></div>
-     <div class="sd fl-drone"><div class="tilt">
-    <svg viewBox="0 0 220 140" aria-hidden="true">
-     <defs><linearGradient id="fgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-     <polygon class="sd-beam" points="104,96 116,96 160,138 60,138" fill="url(#fgl)"/>
-     <path class="ln" d="M40 44 86 54M180 44 134 54M90 70l-5 13M130 70l5 13M78 83h16M126 83h16"/>
-     <path class="ln bd" d="M76 54 92 46H128L144 54 136 70H84Z"/><path class="ln" d="M92 58H128" stroke-width="2" opacity=".55"/>
-     <rect class="ln" x="104" y="39" width="12" height="7" rx="2"/><circle class="sd-strobe" cx="110" cy="42.5" r="2.6"/>
-     <path class="ln" d="M110 70v6"/><circle class="ln bd" cx="110" cy="86" r="10"/><circle class="fl" cx="110" cy="86" r="4"/>
-     <rect class="ln" x="36" y="32" width="8" height="12" rx="2"/><rect class="ln" x="176" y="32" width="8" height="12" rx="2"/>
-     <ellipse class="sd-blade fl" cx="40" cy="30" rx="30" ry="3"/><ellipse class="sd-blade fl" cx="180" cy="30" rx="30" ry="3" style="animation-delay:-.07s"/>
-    </svg>
-     </div></div>
-    </div>
-    <ol class="fl-steps" aria-label="Patrol steps: choose one to move the drone">
-     <li class="on"><span class="n">01 · Patrol</span><h3>Always in the air</h3><p>The drone flies its patrol route day and night, with no pilot on site.</p></li>
-     <li><span class="n">02 · Spot</span><h3>Many zones at once</h3><p>It identifies security problems on the ground across several zones at the same time.</p></li>
-     <li><span class="n">03 · Stream</span><h3>Straight to control</h3><p>Incidents and their footage go straight to your control room, so the right people can act.</p></li>
-     <li><span class="n">04 · Swap</span><h3>Under 35 seconds</h3><p>When its battery runs low, it lands on its dock and swaps the battery in under 35 seconds.</p></li>
-     <li><span class="n">05 · Back up</span><h3>Patrol continues</h3><p>It goes straight back up and picks up the patrol where it left off. Coverage never drops.</p></li>
-    </ol>
-   </div>
-   <p class="fl-note">Licensed remote pilots supervise every flight and can take control at any moment.</p>
+   <div class="dvid"><video src="demo.mp4" poster="demo-poster.jpg" controls playsinline preload="metadata"></video></div>
+   <p class="fl-note">Rendered example · 45 seconds. Licensed remote pilots supervise every flight and can take control at any moment.</p>
   </div>
  </section>
 
